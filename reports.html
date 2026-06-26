@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  .reports-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 18px 20px 14px;
+  }
+  .reports-head h4 { margin: 0; font-size: 16px; color: var(--ink-0); font-family: var(--font-display); font-weight: 600; }
+  .reports-head .sub { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+  .reports-controls {
+    display: flex; gap: 10px; padding: 0 20px 16px; align-items: flex-end;
+    border-bottom: 1px solid var(--line);
+  }
+  .reports-controls .ctrl { display: flex; flex-direction: column; gap: 3px; }
+  .reports-controls .ctrl label { font-size: 11px; font-weight: 600; color: var(--ink-2); }
+  .reports-controls .ctrl .input {
+    border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px;
+    font-size: 12.5px; color: var(--ink-1); background: var(--surface); min-width: 140px;
+  }
+  .reports-controls .input.muted { color: var(--ink-3); }
+  .reports-controls .search-btn {
+    padding: 9px 18px; background: var(--ink-0); color: white;
+    border-radius: 6px; font-size: 12.5px; font-weight: 600;
+    align-self: flex-end; margin-left: auto;
+  }
+
+  .download-btn { background: var(--surface-2); color: var(--ink-3); padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; font-weight: 600; }
+
+  .empty-table {
+    padding: 56px 22px;
+    text-align: center;
+    color: var(--ink-3);
+  }
+  .empty-table .ttl { font-size: 14px; font-weight: 700; color: var(--ink-1); margin-bottom: 4px; }
+  .empty-table .sub { font-size: 12.5px; }
+
+  .reports-table { width: 100%; font-size: 11.5px; border-collapse: collapse; }
+  .reports-table th {
+    text-align: left;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .reports-table td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="reports"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Daily Use</div>
+    <h1>Reports</h1>
+    <p class="doc-dek">
+      Pull appointment history over any date range and download it as a CSV — handy for billing,
+      end-of-month reconciliation, or sharing numbers with someone who doesn't use Anashi.
+    </p>
+
+    <h2>How it works</h2>
+    <p>
+      Open <strong>Reports</strong> from the sidebar. You'll see a date-range picker at the top
+      and a <strong>Download CSV</strong> button. The flow is just three clicks: pick a start
+      date, pick an end date, click <strong>Search Data</strong>.
+    </p>
+
+    <div class="mock-frame">
+      <div class="reports-head">
+        <div>
+          <h4>Reports &amp; Data Export</h4>
+          <div class="sub">Query appointment data and download CSV exports.</div>
+        </div>
+        <span class="download-btn">⬇ Download CSV</span>
+      </div>
+      <div class="reports-controls">
+        <div class="ctrl">
+          <label>Clinic</label>
+          <div class="input muted">Clinic AI</div>
+        </div>
+        <div class="ctrl">
+          <label>From</label>
+          <div class="input muted">📅 mm/dd/yyyy</div>
+        </div>
+        <div class="ctrl">
+          <label>To</label>
+          <div class="input muted">📅 mm/dd/yyyy</div>
+        </div>
+        <span class="search-btn">🔍 Search Data</span>
+      </div>
+      <div class="empty-table">
+        <div class="ttl">No data yet</div>
+        <div class="sub">Select a date range and click Search to load appointments.</div>
+      </div>
+      <div class="mock-label">Reports page in its empty state</div>
+    </div>
+
+    <h2>What the report shows</h2>
+    <p>
+      After you search, every appointment within your chosen date range appears as a row, with
+      the columns below. The <strong>Download CSV</strong> button up top becomes active —
+      clicking it downloads exactly what's on screen.
+    </p>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:160px;">Column</th><th>What it contains</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ID</strong></td><td>Anashi's internal appointment ID.</td></tr>
+        <tr><td><strong>Patient</strong></td><td>Patient name (and phone number on screen).</td></tr>
+        <tr><td><strong>Appt Date</strong></td><td>The actual visit date and time.</td></tr>
+        <tr><td><strong>Pref. Call Time</strong></td><td>The hour the confirmation call was scheduled for. Shows <code>Default</code> if it used the clinic-wide default from Settings.</td></tr>
+        <tr><td><strong>Language</strong></td><td>Language the AI used. <code>English</code> when not otherwise specified.</td></tr>
+        <tr><td><strong>Status</strong></td><td>Final confirmation status — Confirmed, Cancelled, No answer, etc.</td></tr>
+        <tr><td><strong>Notes</strong></td><td>Any per-appointment note (the "Mention" field). Shows <code>—</code> if empty.</td></tr>
+        <tr><td><strong>System Logs</strong></td><td>Anashi's internal log entries for that appointment — useful when investigating an issue (e.g. why a call didn't fire).</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Example row</h3>
+    <div class="mock-frame">
+      <table class="reports-table">
+        <thead>
+          <tr><th>ID</th><th>Patient</th><th>Appt Date</th><th>Pref. Call Time</th><th>Language</th><th>Status</th><th>Notes</th><th>System Logs</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#142</td>
+            <td><strong>Michael Brown</strong><br><span style="color:var(--ink-3); font-size:10.5px;">5555550142</span></td>
+            <td>6/25/2026, 10:00 AM</td>
+            <td>Default</td>
+            <td>English</td>
+            <td><span class="badge-sample badge-confirmed">Confirmed</span></td>
+            <td>—</td>
+            <td><a href="#">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mock-label">A typical results row</div>
+    </div>
+
+    <h2>Downloading the CSV</h2>
+    <p>
+      Click <strong>Download CSV</strong> (top right) once your search has loaded results — it's
+      greyed out before you've searched. The downloaded file contains the same columns shown on
+      screen, ready to open in Excel, Numbers, Google Sheets, or import elsewhere.
+    </p>
+
+    <div class="callout tip">
+      <div class="ico">💡</div>
+      <p>For long ranges (a quarter, a year), be patient — Anashi has to query all matching
+      appointments before showing you the table. You'll see a loading state until results arrive.</p>
+    </div>
+
+    <h3>Common uses</h3>
+    <ul>
+      <li><strong>End-of-month reconciliation</strong> — pull the month, export, compare against your billing software.</li>
+      <li><strong>"How many no-answer appointments did we have last week?"</strong> — search the week, sort by Status.</li>
+      <li><strong>Sharing numbers</strong> with someone outside Anashi — a CSV opens anywhere.</li>
+      <li><strong>Investigating an issue</strong> — find the appointment, click into System Logs to see Anashi's record of what happened.</li>
+    </ul>
+
+    <div class="doc-pagenav">
+      <a href="clinic-settings.html">
+        <span class="pagenav-label">Back</span>
+        <span class="pagenav-title">← Clinic settings</span>
+      </a>
+      <a class="next" href="faq.html">
+        <span class="pagenav-label">Next</span>
+        <span class="pagenav-title">FAQ →</span>
+      </a>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  .faq-list { margin: 20px 0 30px; }
+  .faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .faq-item h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--ink-0);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .faq-item h4 .q { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+  .faq-item p { margin: 0; font-size: 13.5px; color: var(--ink-1); line-height: 1.6; }
+  .faq-item p + p { margin-top: 8px; }
+  .faq-item ul { margin: 8px 0 0; padding-left: 22px; font-size: 13.5px; }
+  .faq-section-head {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    font-weight: 700;
+    margin: 28px 0 10px;
+  }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="faq"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Reference</div>
+    <h1>FAQ</h1>
+    <p class="doc-dek">Quick answers to the questions that come up most. If yours isn't here, ask your practice manager.</p>
+
+    <div class="faq-section-head">Signing in &amp; access</div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> I can't sign in — what's my clinic code?</h4>
+        <p>Your clinic code is a short identifier your practice manager set up when your Anashi account was created (e.g. <code>acme-dental</code>). It's not something you can guess — ask whoever set up the account.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> I'm signed in, but the sidebar is missing something I expected (Reports, Settings, etc.)</h4>
+        <p>This is almost always a permissions issue, not a bug. Each user's visible menu items are controlled individually — ask your practice manager to enable the right access for you.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> I forgot my password.</h4>
+        <p>There's no self-service reset right now. Ask your practice manager to set a new password for you.</p>
+      </div>
+
+    </div>
+
+    <div class="faq-section-head">Appointments</div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> A confirmation call never went out for an appointment. Why?</h4>
+        <p>Check these in order:</p>
+        <ul>
+          <li>Open the appointment's detail panel on the right. Does it say <strong>AI Control · Disabled</strong>? If so, the automation is turned off for that one appointment — switch it on in <strong>Edit</strong>.</li>
+          <li>Was the <strong>Preferred call time</strong> in the past when the call was scheduled? If yes, the call may have been skipped. Edit the appointment to push the call time forward.</li>
+          <li>Was the call time outside your clinic's open hours? Calls only fire within configured hours.</li>
+        </ul>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> What happens after both "no answer" calls fail?</h4>
+        <p>Anashi doesn't keep retrying. The appointment is marked <strong>No Answer</strong> and shows up under <strong>Action Needed</strong> on the dashboard so your team knows to follow up by hand.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> Can I edit an appointment from yesterday or last week?</h4>
+        <p>Past-dated appointments are read-only in the dashboard — you can view them but not edit. This is intentional, to keep the historical record accurate.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> What does the "AI Control · Disabled" line in the detail panel mean?</h4>
+        <p>It means the automatic confirmation calls are switched off for that specific appointment. The visit itself still exists; only the AI calls are skipped. Useful for VIP patients you want to call yourself, or for one-offs where automation isn't appropriate.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> The "Call back" button is missing on my detail panel.</h4>
+        <p>The on-demand <strong>Call back</strong> button is only available if your clinic has manual call triggering enabled. If you need it and it's missing, ask your practice manager to turn it on for your clinic.</p>
+      </div>
+
+    </div>
+
+    <div class="faq-section-head">Bulk import</div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> What does it mean when a row is marked "Duplicate"?</h4>
+        <p>The row matches an appointment that already exists in your account. Anashi unchecks duplicates by default so you don't accidentally double-book the AI calls. Review each one — if it really is the same appointment, leave it unchecked; if it's a different visit that just happens to look similar, you can re-select it.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> I'm stuck on the "Map columns" step — the "Next" button won't enable.</h4>
+        <p>All four <strong>required fields</strong> (Patient name, Phone number, Appointment date, Appointment time) must be mapped before you can continue. Look for any of those four whose dropdown still says "— Not mapped —".</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> Why did some imported appointments not get AI calls scheduled?</h4>
+        <p>Either the <strong>Enable automated confirmation</strong> toggle at the top of Step 3 was off, or you toggled the AI off for individual rows in the table. Re-open those appointments and turn the AI back on if you want calls.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> The warning says "Preferred call time has already passed today." What do I do?</h4>
+        <p>That warning appears when your Call date is set to <strong>Call Today</strong> but the preferred call time is earlier than the current time — meaning the call can't actually happen today. Either pick a later call time, or change the Call date to a future day.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> My file has 6,000 rows — can I still import it?</h4>
+        <p>The per-file limit is 5,000 rows. Split your file in half and import each half separately.</p>
+      </div>
+
+    </div>
+
+    <div class="faq-section-head">Incoming calls</div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> I don't see "Incoming Calls" in my sidebar.</h4>
+        <p>Either your clinic doesn't have AI phone-answering turned on, or your account doesn't have the permission to view incoming calls. Ask your practice manager.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> What's the difference between "Resolved" and "Transferred Called"?</h4>
+        <p><strong>Resolved</strong>: the AI handled the whole call by itself; nothing further is needed. <strong>Transferred Called</strong>: the AI sent the patient over to a human line during the conversation.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> Some calls don't have a recording.</h4>
+        <p>If the call ended very quickly or was cut off before a recording could be saved, the recording section will say "No recording available." The AI summary is still your best reference in those cases.</p>
+      </div>
+
+    </div>
+
+    <div class="faq-section-head">Settings &amp; reports</div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> I removed a provider by mistake — are existing appointments affected?</h4>
+        <p>No. Existing appointments keep their assigned provider value even if you remove that provider from the list. Only future appointments would no longer see that provider as an option. If you want to fully restore, just <strong>Add</strong> the provider again with the same name.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> My CSV report is empty even though I have appointments in that range.</h4>
+        <p>Double-check the From and To dates — they need to actually surround your appointments' dates. Also confirm you're viewing the right clinic (if your account has access to more than one). If the table on screen shows rows but the CSV is empty, refresh and try downloading again.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4><span class="q">Q.</span> What's the "System Logs" column in Reports for?</h4>
+        <p>It's Anashi's internal record of what happened for that appointment — useful when investigating why a call didn't go out, why a status changed, etc. Click into it to see the entries.</p>
+      </div>
+
+    </div>
+
+    <h2>Still stuck?</h2>
+    <p>If you've worked through the relevant FAQ and the issue is still happening, your practice manager is your fastest route — they have admin access to look up activity logs and adjust permissions. Take a screenshot of what you're seeing to make the conversation faster.</p>
+
+    <div class="doc-pagenav">
+      <a href="reports.html">
+        <span class="pagenav-label">Back</span>
+        <span class="pagenav-title">← Reports</span>
+      </a>
+      <span></span>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

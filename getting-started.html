@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Steps · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  /* Mini dashboard mockup matching the real layout */
+  .mock-shell {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    background: var(--bg);
+    font-size: 11px;
+    min-height: 280px;
+  }
+  .mock-side {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    padding: 12px 8px;
+  }
+  .mock-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+  }
+  .mock-side-brand img { width: 18px; height: 18px; }
+  .mock-side-brand b { font-family: var(--font-display); font-size: 12px; color: var(--ink-0); line-height: 1; }
+  .mock-side-brand .sub { font-size: 8.5px; color: var(--ink-3); }
+  .mock-side .sec { font-size: 8px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-4); padding: 6px 6px 3px; font-weight: 600; }
+  .mock-side .item { padding: 4px 7px; border-radius: 4px; color: var(--ink-1); display: flex; align-items: center; gap: 5px; margin-bottom: 1px; font-size: 10px; }
+  .mock-side .item.active { background: var(--accent-tint); color: var(--accent-deep); font-weight: 600; }
+  .mock-side .item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4); }
+  .mock-side .item.active .dot { background: var(--accent); }
+
+  .mock-body { padding: 14px 16px; }
+  .mock-greet { font-size: 13px; color: var(--ink-0); font-weight: 600; margin: 0; }
+  .mock-greet-date { font-size: 9.5px; color: var(--ink-3); margin-top: 1px; }
+
+  .mock-stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 12px 0; }
+  .mock-stat { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--accent); border-radius: 5px; padding: 6px 8px; }
+  .mock-stat .l { font-size: 7px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .mock-stat .v { font-family: var(--font-display); font-size: 18px; color: var(--ink-0); line-height: 1; margin-top: 2px; }
+  .mock-stat.b { border-left-color: #3B82F6; }
+  .mock-stat.y { border-left-color: #F59E0B; }
+  .mock-stat.g { border-left-color: #10B981; }
+  .mock-stat.r { border-left-color: #EF4444; }
+
+  /* Login mockup */
+  .mock-login-wrap {
+    background: var(--bg);
+    padding: 36px 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .mock-login {
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-2);
+    padding: 28px 26px;
+    width: 300px;
+  }
+  .mock-login-head { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .mock-login-head img { width: 30px; height: 30px; }
+  .mock-login-head h3 { margin: 0; font-family: var(--font-display); font-size: 17px; color: var(--ink-0); line-height: 1; }
+  .mock-login-head .sub { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+  .mock-field-row { margin-bottom: 12px; }
+  .mock-field-row label { display: block; font-size: 11px; font-weight: 600; color: var(--ink-1); margin-bottom: 4px; }
+  .mock-field-row .hint { font-weight: 400; color: var(--ink-3); }
+  .mock-field-row .val { border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font-size: 12px; color: var(--ink-3); }
+  .mock-submit { background: var(--ink-0); color: white; border-radius: 6px; padding: 9px; text-align: center; font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+
+  .role-card {
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    background: var(--surface);
+    margin-bottom: 12px;
+  }
+  .role-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--ink-0); }
+  .role-card p { margin: 0; font-size: 13px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="getting-started"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Get Started</div>
+    <h1>First steps</h1>
+    <p class="doc-dek">
+      Logging in and finding your way around. Five minutes and you'll know where everything lives.
+    </p>
+
+    <h2>Signing in</h2>
+    <p>
+      Open your clinic's Anashi URL in a browser. You'll see a small sign-in card asking for a
+      <strong>clinic code</strong>, a <strong>username</strong>, and a <strong>password</strong>.
+    </p>
+
+    <div class="mock-frame">
+      <div class="mock-login-wrap">
+        <div class="mock-login">
+          <div class="mock-login-head">
+            <img src="assets/anashi-logo.png" alt="">
+            <div>
+              <h3>Anashi</h3>
+              <div class="sub">AI Front Desk Platform</div>
+            </div>
+          </div>
+          <div class="mock-field-row">
+            <label>Clinic code <span class="hint">— your practice's short name</span></label>
+            <div class="val">acme-dental</div>
+          </div>
+          <div class="mock-field-row">
+            <label>Username</label>
+            <div class="val">your username</div>
+          </div>
+          <div class="mock-field-row">
+            <label>Password</label>
+            <div class="val">••••••••</div>
+          </div>
+          <div class="mock-submit">Log in</div>
+        </div>
+      </div>
+      <div class="mock-label">Sign-in card</div>
+    </div>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:140px;">Field</th><th>What to enter</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Clinic code</strong></td><td>Your clinic's short identifier (e.g. <code>acme-dental</code>). Set when your account was created.</td></tr>
+        <tr><td><strong>Username</strong></td><td>The username your practice manager set up for you.</td></tr>
+        <tr><td><strong>Password</strong></td><td>Set when your account was created. If you're locked out, ask your practice manager to reset it — there's no self-service reset.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <div class="ico">⚠️</div>
+      <p><strong>Don't have a clinic code, username, or password?</strong> Ask whoever set up
+      Anashi for your practice (usually the practice manager or office lead) rather than guessing.</p>
+    </div>
+
+    <h2>Your dashboard at a glance</h2>
+    <p>
+      Once you sign in, you land on the <strong>Appointments</strong> dashboard. The header greets
+      you by name ("Good morning, <em>your name</em>") and shows today's date — that's how you can
+      tell you're in the right account.
+    </p>
+
+    <div class="mock-frame">
+      <div class="mock-shell">
+        <div class="mock-side">
+          <div class="mock-side-brand">
+            <img src="assets/anashi-logo.png" alt="">
+            <div>
+              <b>Anashi</b>
+              <div class="sub">AI Front Desk</div>
+            </div>
+          </div>
+          <div class="sec">Clinic</div>
+          <div class="item active"><span class="dot"></span>Appointments</div>
+          <div class="item"><span class="dot"></span>Incoming Calls</div>
+          <div class="item"><span class="dot"></span>Reports</div>
+          <div class="sec">Settings</div>
+          <div class="item"><span class="dot"></span>Clinic Settings</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-greet">Good morning, sarah</div>
+          <div class="mock-greet-date">Friday, June 26</div>
+          <div class="mock-stat-cards">
+            <div class="mock-stat b"><div class="l">Total Appointments</div><div class="v">18</div></div>
+            <div class="mock-stat y"><div class="l">Pending</div><div class="v">4</div></div>
+            <div class="mock-stat g"><div class="l">Confirmed</div><div class="v">11</div></div>
+            <div class="mock-stat r"><div class="l">Action Needed</div><div class="v">3</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mock-label">Dashboard layout — sized down for this guide</div>
+    </div>
+
+    <h3>The four parts of every screen</h3>
+    <ol>
+      <li><strong>Sidebar (left)</strong> — your navigation. Always visible.</li>
+      <li><strong>Greeting (top)</strong> — your name and today's date.</li>
+      <li><strong>Summary cards</strong> — the most important numbers for whatever you're looking at.</li>
+      <li><strong>Working area (below)</strong> — the table or list of the actual items, plus any filters and tools that go with them.</li>
+    </ol>
+
+    <h2>What each sidebar item is for</h2>
+
+    <div class="role-card">
+      <h4>📅 Appointments</h4>
+      <p>Your daily list of patient visits. See who's coming today, their confirmation status, and what the AI has already done about each one. Most of your time will be spent here.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>📞 Incoming Calls</h4>
+      <p>Everything the AI agent handled on the phone — recordings, summaries, and what (if anything) needs a human follow-up.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>📄 Reports</h4>
+      <p>Pull appointment history over any date range and download it as a CSV file. Good for billing reconciliation or sharing numbers outside Anashi.</p>
+    </div>
+
+    <div class="role-card">
+      <h4>⚙️ Clinic Settings</h4>
+      <p>The list of your providers and appointment types, plus the timing rules for confirmation calls (when to call, how long to wait between attempts).</p>
+    </div>
+
+    <div class="callout info">
+      <div class="ico">ℹ️</div>
+      <p>Don't see one of these items in your sidebar? Your account permissions may not include
+      it — ask your practice manager to enable the right access for you.</p>
+    </div>
+
+    <div class="doc-pagenav">
+      <a href="index.html">
+        <span class="pagenav-label">Back</span>
+        <span class="pagenav-title">← Welcome</span>
+      </a>
+      <a class="next" href="appointments.html">
+        <span class="pagenav-label">Next</span>
+        <span class="pagenav-title">Appointments →</span>
+      </a>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incoming Calls · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  .mock-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  .mock-table thead th {
+    text-align: left;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .mock-table td { padding: 12px; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); vertical-align: middle; }
+  .mock-table .av { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-deep); align-items: center; justify-content: center; font-size: 10px; font-weight: 700; margin-right: 8px; vertical-align: middle; }
+
+  /* Detail modal mock (centered) */
+  .mock-modal-wrap {
+    background: rgba(15, 23, 42, 0.45);
+    padding: 22px;
+  }
+  .mock-modal {
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-3);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+  .modal-head .phone-ico { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-deep); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .modal-head h4 { margin: 0; font-size: 15px; color: var(--ink-0); display: flex; align-items: center; gap: 8px; }
+  .modal-head .id-chip { background: var(--surface-2); color: var(--ink-2); font-size: 11px; padding: 2px 8px; border-radius: 5px; }
+  .modal-head .meta { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
+  .modal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 16px; }
+  .modal-section .sl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); font-weight: 700; margin-bottom: 6px; }
+
+  .recording-card { background: var(--surface-2); border-radius: 8px; padding: 12px; font-size: 11.5px; color: var(--ink-2); margin-bottom: 12px; }
+  .recording-card .player { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+  .ai-summary-card {
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-tint);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 11.5px;
+    color: var(--accent-deep);
+    line-height: 1.55;
+  }
+  .ai-summary-card .head { font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 5px; }
+
+  .caller-card { background: var(--surface-2); border-radius: 8px; padding: 12px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .caller-card .av-lg { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-deep); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+  .caller-card .name { font-weight: 700; color: var(--ink-0); font-size: 12.5px; }
+  .caller-card .num { font-size: 11px; color: var(--ink-3); }
+
+  .action-pill { border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font-size: 12px; color: var(--ink-1); background: var(--surface); margin-bottom: 12px; }
+
+  .status-card { background: var(--ok-tint); border-radius: 8px; padding: 11px 14px; display: flex; align-items: center; gap: 9px; }
+  .status-card .ico { color: var(--ok-ink); font-size: 16px; }
+  .status-card .title { font-weight: 700; color: var(--ok-ink); font-size: 12.5px; }
+  .status-card .sub { font-size: 10.5px; color: var(--ok-ink); }
+
+  .action-table .a { background: var(--ok-tint); color: var(--ok-ink); }
+  .action-table .b { background: var(--warn-tint); color: var(--warn-ink); }
+  .action-table .c { background: var(--danger-tint); color: var(--danger-ink); }
+  .action-table .d { background: var(--info-tint); color: var(--info-ink); }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="incoming-calls"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Daily Use</div>
+    <h1>Incoming calls</h1>
+    <p class="doc-dek">
+      When a patient calls your clinic directly, the AI agent picks up — even outside hours — and
+      logs everything here for you to review.
+    </p>
+
+    <h2>The four cards at the top</h2>
+    <p>Each card summarizes the inbound calls for the date you're viewing:</p>
+
+    <div class="stat-cards">
+      <div class="stat-card blue">
+        <div class="label">Total Calls</div>
+        <div class="value">12</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="label">Transferred Called</div>
+        <div class="value">2</div>
+      </div>
+      <div class="stat-card green">
+        <div class="label">Resolved</div>
+        <div class="value">7</div>
+      </div>
+      <div class="stat-card red">
+        <div class="label">Action Needed</div>
+        <div class="value">3</div>
+        <div class="sub">Needs Callback / Reschedule Requested</div>
+      </div>
+    </div>
+
+    <table class="ref-table">
+      <tbody>
+        <tr><td style="width:180px;"><strong>Total Calls</strong></td><td>Every inbound call on the selected date.</td></tr>
+        <tr><td><strong>Transferred Called</strong></td><td>Calls where the AI transferred the patient to a human line during the conversation.</td></tr>
+        <tr><td><strong>Resolved</strong></td><td>Calls the AI handled fully — nothing further needed from your team.</td></tr>
+        <tr><td><strong>Action Needed</strong></td><td>Calls that need a human follow-up. Combines "Needs Callback" and "Reschedule Requested" — these are the ones to review first.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The calls list</h2>
+    <p>
+      Below the cards is the list of inbound calls for the day. Each row gives you a one-glance
+      summary; click <strong>View summary</strong> on the right to open the full detail.
+    </p>
+
+    <div class="mock-frame">
+      <div style="padding: 12px 14px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line-soft);">
+        <span class="date-pill"><span class="ico">📅</span> <strong>06/22/2026</strong></span>
+        <span class="btn-mock" style="padding: 5px 8px;">⟳</span>
+        <span style="margin-left:auto;" class="btn-mock">🔍 Search caller, action, ID…</span>
+      </div>
+      <table class="mock-table">
+        <thead><tr><th>ID</th><th>Caller number</th><th>Patient</th><th>Date &amp; time</th><th>Action required</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td>#36</td>
+            <td>+15555550142</td>
+            <td><span class="av">JM</span>Jessica Miller</td>
+            <td><strong>6/22/2026</strong><br><span style="color:var(--ink-3); font-size:11px;">7:37 PM</span></td>
+            <td><span class="badge-sample badge-no_answer">Needs Callback</span></td>
+            <td style="text-align:right;"><span class="btn-mock">▶ View summary</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mock-label">Incoming Calls list</div>
+    </div>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:130px;">Column</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ID</strong></td><td>Anashi's internal call ID.</td></tr>
+        <tr><td><strong>Caller number</strong></td><td>The number that called in — useful even when the patient isn't already in your records.</td></tr>
+        <tr><td><strong>Patient</strong></td><td>Patient name (matched from your records if possible) and initials avatar.</td></tr>
+        <tr><td><strong>Date &amp; time</strong></td><td>When the call came in.</td></tr>
+        <tr><td><strong>Action required</strong></td><td>What the AI determined needs to happen next — see categories below.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>"Action required" categories</h3>
+    <table class="ref-table">
+      <thead><tr><th style="width:200px;">Category</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge-sample badge-confirmed">Resolved</span></td><td>The AI handled the call fully. Nothing further needed from your team.</td></tr>
+        <tr><td><span class="badge-sample badge-pending">Transferred Called</span></td><td>The patient was transferred to a human line during the conversation.</td></tr>
+        <tr><td><span class="badge-sample badge-no_answer">Needs Callback</span></td><td>The patient needs a human to call them back.</td></tr>
+        <tr><td><span class="badge-sample badge-rescheduled">Reschedule Requested</span></td><td>The patient asked to move an existing appointment.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Reviewing a call — the detail view</h2>
+    <p>
+      Click <strong>View summary</strong> on any row to open the full call record. It's a centered
+      modal with two columns — Recording and AI Summary on the left, Caller info, Action, and
+      Status on the right.
+    </p>
+
+    <div class="mock-frame">
+      <div class="mock-modal-wrap">
+        <div class="mock-modal">
+          <div class="modal-head">
+            <div style="display:flex; gap:12px;">
+              <div class="phone-ico">📞</div>
+              <div>
+                <h4>Incoming call <span class="id-chip">#36</span></h4>
+                <div class="meta">+15555550142 · 6/22/2026, 7:37 PM</div>
+              </div>
+            </div>
+            <span class="badge-sample badge-no_answer">Needs Callback</span>
+          </div>
+
+          <div class="modal-cols">
+            <div>
+              <div class="modal-section">
+                <div class="sl">Recording</div>
+                <div class="recording-card">
+                  <div class="player">▶ <span>0:00 / 2:33</span> ──────────── 🔊</div>
+                  <div style="font-size: 10.5px; color: var(--accent-ink); margin-top:4px;"><a href="#">Open in new tab</a></div>
+                </div>
+              </div>
+              <div class="modal-section">
+                <div class="ai-summary-card">
+                  <div class="head">✨ AI Summary</div>
+                  The user called the clinic outside of office hours to request a callback due to tooth pain. The virtual assistant created an urgent priority ticket with the user's details and confirmed the callback number. The call ended with the user satisfied and no further assistance needed.
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="modal-section">
+                <div class="sl">Caller</div>
+                <div class="caller-card">
+                  <div class="av-lg">JM</div>
+                  <div>
+                    <div class="name">Jessica Miller</div>
+                    <div class="num">+15555550142</div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-section">
+                <div class="sl">Action Required</div>
+                <div class="action-pill">Needs Callback</div>
+              </div>
+              <div class="modal-section">
+                <div class="sl">Status</div>
+                <div class="status-card">
+                  <span class="ico">✓</span>
+                  <div>
+                    <div class="title">Reviewed</div>
+                    <div class="sub">This call has been marked as read.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mock-label">Call detail modal</div>
+    </div>
+
+    <h3>What each section is for</h3>
+    <ul>
+      <li><strong>Recording</strong> — play the actual call audio inline, or open it in a new tab to scrub through full-screen.</li>
+      <li><strong>AI Summary</strong> — a short, human-readable summary of what happened on the call. Read this first; it usually gives you everything you need in a few seconds.</li>
+      <li><strong>Caller</strong> — who called in. If they're a matched patient, you'll see their name; otherwise you'll see "Unknown Patient" with just the number.</li>
+      <li><strong>Action Required</strong> — the category the AI assigned (see above).</li>
+      <li><strong>Status</strong> — whether your team has reviewed it. Marking a call as read updates this; unread calls are highlighted in the list so they don't get missed.</li>
+    </ul>
+
+    <div class="callout tip">
+      <div class="ico">💡</div>
+      <p>Use the AI Summary and Recording <em>together</em>: skim the summary to get the gist in
+      seconds, then play the recording only if you need the exact words for a follow-up.</p>
+    </div>
+
+    <div class="doc-pagenav">
+      <a href="bulk-import.html">
+        <span class="pagenav-label">Back</span>
+        <span class="pagenav-title">← Bulk import</span>
+      </a>
+      <a class="next" href="clinic-settings.html">
+        <span class="pagenav-label">Next</span>
+        <span class="pagenav-title">Clinic settings →</span>
+      </a>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

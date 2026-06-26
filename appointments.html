@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointments · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  /* Toolbar mockup matching the real Calls + Appointments + filters row */
+  .mock-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    background: var(--surface);
+  }
+  .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--ink-1);
+  }
+  .date-pill.active { background: var(--accent-tint); border-color: transparent; color: var(--accent-deep); font-weight: 600; }
+  .date-pill .ico { color: var(--ink-3); }
+  .date-pill.active .ico { color: var(--accent-ink); }
+  .date-pill .count { background: rgba(0,0,0,0.05); padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
+  .date-pill.active .count { background: rgba(47,139,143,0.18); }
+
+  .mock-table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+  }
+  .mock-table thead th {
+    text-align: left;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .mock-table td { padding: 12px; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); }
+  .mock-table tr.selected td { background: var(--accent-wash); }
+  .mock-table .av {
+    display: inline-flex; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-tint); color: var(--accent-deep);
+    align-items: center; justify-content: center; font-size: 10px; font-weight: 700; margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* Right-side detail panel mock */
+  .detail-panel {
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 18px 20px;
+    background: var(--surface);
+    max-width: 320px;
+    margin: 14px 0 24px;
+    font-size: 12.5px;
+  }
+  .dp-head { display: flex; align-items: flex-start; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+  .dp-head .av-lg { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-deep); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .dp-head .name { font-weight: 700; color: var(--ink-0); font-size: 14px; }
+  .dp-head .meta { color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+  .dp-section { padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  .dp-section:last-child { border-bottom: none; }
+  .dp-section .sl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); font-weight: 600; margin-bottom: 6px; }
+  .dp-section .row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .dp-section .row .k { color: var(--ink-3); font-size: 11px; }
+  .dp-section .row .v { color: var(--ink-0); font-weight: 600; font-size: 11.5px; }
+  .dp-call-card { background: var(--ok-tint); border-radius: 8px; padding: 10px 12px; }
+  .dp-call-card .title { font-size: 12px; font-weight: 700; color: var(--ok-ink); margin-bottom: 4px; }
+  .dp-call-card .desc { font-size: 11px; color: var(--ok-ink); }
+  .dp-audio { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 10px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .dp-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .dp-actions .btn { flex: 1; text-align: center; padding: 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; }
+  .dp-actions .btn.primary { background: var(--ink-0); color: white; }
+  .dp-actions .btn.ghost { background: var(--surface); border: 1px solid var(--line); color: var(--ink-1); }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="appointments"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Daily Use</div>
+    <h1>Appointments</h1>
+    <p class="doc-dek">
+      The Appointments dashboard is the heart of Anashi — every patient visit, its confirmation
+      status, and what the AI has already done about it.
+    </p>
+
+    <h2>What the four cards at the top mean</h2>
+    <p>Each card summarizes a slice of the day you're viewing:</p>
+
+    <div class="stat-cards">
+      <div class="stat-card blue">
+        <div class="label">Total Appointments</div>
+        <div class="value">18</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="label">Pending</div>
+        <div class="value">4</div>
+      </div>
+      <div class="stat-card green">
+        <div class="label">Confirmed</div>
+        <div class="value">11</div>
+      </div>
+      <div class="stat-card red">
+        <div class="label">Action Needed</div>
+        <div class="value">3</div>
+        <div class="sub">No answer / Cancelled</div>
+      </div>
+    </div>
+
+    <table class="ref-table">
+      <tbody>
+        <tr><td style="width:160px;"><strong>Total Appointments</strong></td><td>Every appointment on the day you've selected, regardless of status.</td></tr>
+        <tr><td><strong>Pending</strong></td><td>Confirmation calls are scheduled but haven't run yet (or are mid-flow).</td></tr>
+        <tr><td><strong>Confirmed</strong></td><td>The patient confirmed they'll attend — either via the AI call or marked manually by staff.</td></tr>
+        <tr><td><strong>Action Needed</strong></td><td>Something needs a human follow-up. Combines "No answer" and "Cancelled" — the appointments your team should look at first.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Switching between Appointments and Incoming Calls</h2>
+    <p>
+      Just under the cards are two pills — <strong>Appointments</strong> and <strong>Incoming Calls</strong>
+      — that switch the working area below between two lists. Both live on the same screen so you
+      can scan today's outbound work and inbound calls without leaving the page.
+    </p>
+
+    <div class="mock-frame">
+      <div style="padding: 14px;">
+        <div class="pill-row">
+          <span class="tab-pill active">📅 Appointments <span class="count">1</span></span>
+          <span class="tab-pill">📞 Incoming Calls <span class="count">1</span></span>
+        </div>
+      </div>
+      <div class="mock-label">Top tabs that switch the list below</div>
+    </div>
+
+    <h2>The Calls and Appointments date selectors</h2>
+    <p>
+      Below the tab pills are <strong>two separate date selectors</strong> — one for Calls, one for
+      Appointments — each with the number of items on that date. The highlighted one is the date
+      you're currently viewing.
+    </p>
+
+    <div class="mock-frame">
+      <div class="mock-toolbar">
+        <span class="date-pill">📞 Calls <strong>06/26/2026</strong> <span class="count">0</span></span>
+        <span class="date-pill active">📅 Appointments <strong>06/25/2026</strong> <span class="count">1</span></span>
+        <span class="filter-pill active">All <strong>1</strong></span>
+        <span class="filter-pill">Pending 0</span>
+        <span class="filter-pill">Confirmed 1</span>
+        <span class="filter-pill">Rescheduled 0</span>
+        <span class="filter-pill">Cancelled 0</span>
+        <span class="filter-pill">No Answer 0</span>
+      </div>
+      <div class="mock-label">Date pills (left) + status filter pills (right)</div>
+    </div>
+
+    <p>This separation matters because the calls for an appointment may go out on a <em>different</em>
+    day than the appointment itself — see <a href="#call-date-explained">Call date vs. appointment date</a> below.</p>
+
+    <h3>Status filter pills</h3>
+    <p>Click any pill to narrow the list to just that status. The number on each pill shows how many appointments on the selected date match.</p>
+
+    <h2>The appointments table</h2>
+    <p>The main table shows every appointment for the chosen date with the columns below:</p>
+
+    <div class="mock-frame">
+      <table class="mock-table">
+        <thead><tr><th>ID</th><th>PatNum</th><th>Patient</th><th>Phone</th><th>Appt. Time</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr class="selected"><td>#142</td><td>—</td><td><span class="av">MB</span>Michael Brown</td><td>5555550142</td><td><strong>6/25/2026</strong><br><span style="color:var(--ink-3); font-size:11px;">10:00 AM</span></td><td><span class="badge-sample badge-confirmed">Confirmed</span></td></tr>
+          <tr><td>#143</td><td>21850</td><td><span class="av">JC</span>James Carter</td><td>9165550199</td><td><strong>6/25/2026</strong><br><span style="color:var(--ink-3); font-size:11px;">3:00 PM</span></td><td><span class="badge-sample badge-pending">Pending</span></td></tr>
+        </tbody>
+      </table>
+      <div class="mock-label">Appointments table — the selected row is highlighted in teal</div>
+    </div>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:130px;">Column</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ID</strong></td><td>Anashi's internal appointment ID. Useful when referring to an appointment in conversation.</td></tr>
+        <tr><td><strong>PatNum</strong></td><td>Patient number from your practice management system (e.g. Open Dental). Reference only — to look the patient up there. Blank if not imported.</td></tr>
+        <tr><td><strong>Patient</strong></td><td>Patient name and initials avatar.</td></tr>
+        <tr><td><strong>Phone</strong></td><td>The number the AI calls.</td></tr>
+        <tr><td><strong>Appt. Time</strong></td><td>The actual visit date and time.</td></tr>
+        <tr><td><strong>Status</strong></td><td>Current confirmation status — see the table below.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Status meanings</h3>
+    <table class="ref-table">
+      <thead><tr><th style="width:160px;">Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge-sample badge-pending">Pending</span></td><td>Confirmation calls haven't completed yet.</td></tr>
+        <tr><td><span class="badge-sample badge-confirmed">Confirmed</span></td><td>The patient confirmed they're coming — by AI call or marked manually.</td></tr>
+        <tr><td><span class="badge-sample badge-rescheduled">Rescheduled</span></td><td>The patient asked to move the appointment, or staff edited the date/time.</td></tr>
+        <tr><td><span class="badge-sample badge-no_answer">No Answer</span></td><td>Both confirmation calls went unanswered. Needs a human follow-up.</td></tr>
+        <tr><td><span class="badge-sample badge-cancelled">Cancelled</span></td><td>The appointment was cancelled.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Selecting an appointment — the detail panel</h2>
+    <p>
+      Click any row and a <strong>detail panel</strong> slides in on the right side of the screen.
+      The row stays selected (highlighted in teal) so you don't lose your place.
+    </p>
+
+    <p>The panel shows you everything about that appointment in one place:</p>
+
+    <div class="detail-panel">
+      <div class="dp-head">
+        <div class="av-lg">MB</div>
+        <div style="flex:1;">
+          <div class="name">Michael Brown</div>
+          <div class="meta">5555550142 · English · #142</div>
+          <div style="margin-top:6px;"><span class="badge-sample badge-confirmed">Confirmed</span></div>
+        </div>
+      </div>
+      <div class="dp-section">
+        <div class="sl">Appointment</div>
+        <div class="row"><span class="k">When</span><span class="v">6/25/2026, 10:00 AM</span></div>
+        <div class="row"><span class="k">Duration</span><span class="v">30 min</span></div>
+        <div class="row"><span class="k">Preferred call time</span><span class="v">19:41:00</span></div>
+        <div class="row"><span class="k">AI Control</span><span class="v" style="color:var(--ink-3);">Disabled</span></div>
+      </div>
+      <div class="dp-section">
+        <div class="sl">Automation</div>
+        <div class="dp-call-card">
+          <div class="title">✓ Call #1 · Done</div>
+          <div class="desc">The patient confirmed they will attend the appointment.</div>
+        </div>
+      </div>
+      <div class="dp-section">
+        <div class="sl">Recording</div>
+        <div class="dp-audio">▶ 0:00 / 1:08 ─────────</div>
+        <div style="font-size:10.5px; margin-top:6px;"><a href="#">Open in new tab</a></div>
+      </div>
+      <div class="dp-actions">
+        <span class="btn primary">📞 Call back</span>
+        <span class="btn ghost">✎ Edit</span>
+      </div>
+    </div>
+
+    <h3>The "AI Control" line</h3>
+    <p>
+      Shows whether the automatic confirmation calls are switched on for this particular
+      appointment. <strong>Disabled</strong> means no AI calls will go out for it — useful for VIP
+      patients you want to call manually, or for a one-off where you don't want automation.
+    </p>
+
+    <h3>Automation: Call #1 and Call #2</h3>
+    <p>
+      Anashi makes up to <strong>two confirmation calls</strong> per appointment. Each shows up as
+      its own card in the detail panel:
+    </p>
+    <ul>
+      <li><strong>Call #1 · Done</strong> with a summary — the patient picked up and the AI handled it. Status reflects what the patient said (confirmed, rescheduled, etc.).</li>
+      <li><strong>Call #2 · Pending</strong> — only appears if Call #1 didn't reach the patient. It runs after the clinic's configured retry delay.</li>
+      <li><strong>Call back</strong> button — places a follow-up call right now, on demand, if your clinic has manual calling enabled.</li>
+    </ul>
+
+    <h3>Recording</h3>
+    <p>
+      An audio player to listen to the AI's call directly in the panel, plus an <strong>Open in
+      new tab</strong> link if you want to scrub through it full-screen. Only shows if the call
+      was actually placed and recorded.
+    </p>
+
+    <h2>Adding an appointment manually</h2>
+    <p>
+      Click <strong>+ Add appointment</strong> (top right of the dashboard). The form is detailed
+      because Anashi needs enough information to make a good confirmation call:
+    </p>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:180px;">Field</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Patient name *</strong></td><td>Required.</td></tr>
+        <tr><td><strong>Patient number</strong></td><td>Optional. Reference only — not used by the AI call.</td></tr>
+        <tr><td><strong>Phone number *</strong></td><td>Required. Include country code (e.g. <code>+15555550142</code>).</td></tr>
+        <tr><td><strong>Preferred call time</strong></td><td>The time of day the AI should place the confirmation call. Defaults to 10:00 AM. Should be within your clinic's hours.</td></tr>
+        <tr><td><strong>Retry delay (min)</strong></td><td>How long to wait before Call #2 if Call #1 goes unanswered. Per-appointment override of the clinic-wide default in Settings.</td></tr>
+        <tr><td><strong>Date &amp; time *</strong></td><td>Required. The actual appointment slot.</td></tr>
+        <tr><td><strong>Duration</strong></td><td>How long the visit will take. Defaults to 30 min.</td></tr>
+        <tr><td id="call-date-explained"><strong>Call date</strong></td><td>Which day the AI confirmation call goes out — <em>not</em> the appointment date itself. Options: Call Today, the day before, the same day, or a custom date.</td></tr>
+        <tr><td><strong>Provider</strong></td><td>Which doctor or provider the visit is with. Comes from your providers list in Clinic Settings.</td></tr>
+        <tr><td><strong>Appointment type</strong></td><td>Cleaning, checkup, filling, etc. Comes from the types list in Clinic Settings.</td></tr>
+        <tr><td><strong>Patient notes</strong></td><td>Read aloud by the AI during the call (e.g. "Bring your ID and insurance card"). Keep it short and natural.</td></tr>
+        <tr><td><strong>Front desk note</strong></td><td>Internal only — never read to the patient. For your team's eyes.</td></tr>
+        <tr><td><strong>Automated confirmation toggle</strong></td><td>When on, the AI will call on the selected call date. Turn off for appointments you want your team to handle by hand.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <div class="ico">⚠️</div>
+      <p><strong>Watch the "preferred call time has already passed today" warning.</strong> If
+      you set the call date to "Today" but the call time you entered is already in the past, the
+      call won't fire. Either move the call time later in the day or change the call date to a
+      future option.</p>
+    </div>
+
+    <h2>Editing an appointment</h2>
+    <p>
+      Click <strong>Edit</strong> in the detail panel, or click directly into the table row. You
+      can change the time, reassign the provider, update the status manually, or turn the AI off
+      for that one appointment.
+    </p>
+
+    <div class="callout tip">
+      <div class="ico">💡</div>
+      <p>Got more than a handful of appointments to enter (say, a whole day's schedule exported
+      from your practice software)? Don't add them one at a time — use <a href="bulk-import.html">Bulk Import</a> instead.</p>
+    </div>
+
+    <div class="doc-pagenav">
+      <a href="getting-started.html">
+        <span class="pagenav-label">Back</span>
+        <span class="pagenav-title">← First steps</span>
+      </a>
+      <a class="next" href="bulk-import.html">
+        <span class="pagenav-label">Next · Tutorial</span>
+        <span class="pagenav-title">Bulk import →</span>
+      </a>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

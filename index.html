@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 24px 0 8px; }
+  .topic-card {
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 18px 20px 20px;
+    background: var(--surface);
+    transition: border-color .15s, transform .15s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .topic-card:hover { border-color: var(--accent); text-decoration: none; }
+  .topic-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink-0); font-weight: 700; }
+  .topic-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+  .topic-card .topic-tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--warn-ink); background: var(--warn-tint); padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="index"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Help Center</div>
+    <h1>Welcome to Anashi</h1>
+    <p class="doc-dek">
+      Anashi is your clinic's AI front desk — it tracks appointments, makes confirmation calls,
+      and answers the phone for you. This guide covers everything your team needs to use it day to day.
+    </p>
+
+    <h2>What Anashi does for you</h2>
+    <ul>
+      <li><strong>Confirmation calls handle themselves.</strong> Every appointment gets up to two automatic AI calls before the visit. You see the result, with a summary and recording, right on the dashboard.</li>
+      <li><strong>The phone is always answered.</strong> When a patient calls the clinic, the AI agent picks up — even outside hours — and logs a summary plus recording for you to review.</li>
+      <li><strong>Big batches are easy.</strong> Import a day's, week's, or month's appointments at once from a spreadsheet, instead of typing them one by one.</li>
+    </ul>
+
+    <h2>Jump to a section</h2>
+    <div class="topic-grid">
+      <a class="topic-card" href="getting-started.html">
+        <h3>First steps</h3>
+        <p>Logging in and orienting yourself on the dashboard.</p>
+      </a>
+      <a class="topic-card" href="appointments.html">
+        <h3>Appointments</h3>
+        <p>Reading the dashboard, understanding statuses, adding and editing appointments.</p>
+      </a>
+      <a class="topic-card" href="bulk-import.html">
+        <h3>Bulk import <span class="topic-tag">Tutorial</span></h3>
+        <p>Walk through importing many appointments at once from a CSV or Excel file.</p>
+      </a>
+      <a class="topic-card" href="incoming-calls.html">
+        <h3>Incoming calls</h3>
+        <p>Reviewing AI-answered calls — summaries, recordings, action required.</p>
+      </a>
+      <a class="topic-card" href="clinic-settings.html">
+        <h3>Clinic settings</h3>
+        <p>Providers, appointment types, and call reminder timing.</p>
+      </a>
+      <a class="topic-card" href="reports.html">
+        <h3>Reports</h3>
+        <p>Pull appointment data over a date range and export to CSV.</p>
+      </a>
+    </div>
+
+    <div class="callout tip" style="margin-top: 28px;">
+      <div class="ico">💡</div>
+      <p><strong>New here?</strong> Start with <a href="getting-started.html">First steps</a> — it gets you logged in and shows you what each part of the dashboard does. Most of what comes after is a reference you can come back to when you need it.</p>
+    </div>
+
+    <div class="doc-pagenav">
+      <span></span>
+      <a class="next" href="getting-started.html">
+        <span class="pagenav-label">Next</span>
+        <span class="pagenav-title">First steps →</span>
+      </a>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>

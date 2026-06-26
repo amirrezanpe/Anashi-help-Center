@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Settings · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  .settings-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; margin: 14px 0 22px; }
+  .settings-card .head { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); display: flex; justify-content: space-between; align-items: center; }
+  .settings-card .head h4 { margin: 0; font-size: 13.5px; color: var(--ink-0); }
+  .settings-card .head .tag { font-size: 11px; color: var(--ink-3); }
+  .settings-card .body { padding: 14px 16px; }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field-row label { font-size: 11.5px; font-weight: 600; color: var(--ink-1); display: block; margin-bottom: 4px; }
+  .field-row .hint { font-weight: 400; color: var(--ink-3); font-size: 11px; display: block; margin-top: 2px; }
+  .field-row .input { border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font-size: 12.5px; color: var(--ink-1); background: var(--surface); }
+
+  .list-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-top: 1px solid var(--line-soft); font-size: 13px; }
+  .list-item:first-child { border-top: none; }
+  .list-item .remove { color: var(--danger); border: 1px solid var(--danger-tint); background: var(--surface); padding: 3px 10px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+
+  .add-row { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line-soft); margin-top: 4px; }
+  .add-row .input { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; font-size: 12.5px; color: var(--ink-3); }
+  .add-row .add { padding: 8px 16px; background: var(--ink-0); color: white; border-radius: 6px; font-size: 12px; font-weight: 600; }
+
+  .save-row { display: flex; justify-content: flex-end; margin-top: 14px; }
+  .save-row .save { padding: 8px 18px; background: var(--ink-0); color: white; border-radius: 6px; font-size: 12.5px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="clinic-settings"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Configuration</div>
+    <h1>Clinic settings</h1>
+    <p class="doc-dek">
+      Where your clinic's day-to-day rules live: who works there, what kinds of visits you offer,
+      and how confirmation calls are timed.
+    </p>
+
+    <p>Open from the sidebar under <strong>Settings → Clinic Settings</strong>. There are three sections:</p>
+    <ul>
+      <li><a href="#call-reminders">Call Reminder Settings</a> — when and how confirmation calls go out</li>
+      <li><a href="#providers">Providers</a> — your doctors / providers</li>
+      <li><a href="#types">Appointment Types</a> — the visit types you offer</li>
+    </ul>
+
+    <h2 id="call-reminders">Call Reminder Settings</h2>
+    <p>Controls the timing of the automatic confirmation calls described in <a href="appointments.html">Appointments</a>. These are clinic-wide defaults — individual appointments can override them.</p>
+
+    <div class="mock-frame">
+      <div class="settings-card" style="margin: 0; border-radius: 0; border: none;">
+        <div class="head"><h4>Call Reminder Settings</h4></div>
+        <div class="body">
+          <div class="field-grid">
+            <div class="field-row">
+              <label>Default call time <span class="hint">— Used when no per-appointment time is set</span></label>
+              <div class="input">🕐 10:00 AM</div>
+            </div>
+            <div class="field-row">
+              <label>Retry delay (minutes) <span class="hint">— Wait time before Call 2 if no answer</span></label>
+              <div class="input">30</div>
+            </div>
+            <div class="field-row">
+              <label>Max Outbound Calls Per Time Slot <span class="hint">— 0 disables spacing</span></label>
+              <div class="input">1</div>
+            </div>
+            <div class="field-row">
+              <label>Minutes Between Batches <span class="hint">— After the limit is reached, the next group is pushed by this many minutes</span></label>
+              <div class="input">3</div>
+            </div>
+          </div>
+          <div class="save-row"><span class="save">Save</span></div>
+        </div>
+      </div>
+      <div class="mock-label">Call Reminder Settings card</div>
+    </div>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:240px;">Setting</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Default call time</strong></td><td>When the first confirmation call (Call #1) goes out for an appointment, if that appointment doesn't have its own per-row "preferred call time".</td></tr>
+        <tr><td><strong>Retry delay (minutes)</strong></td><td>If Call #1 didn't get an answer, how long to wait before Call #2. <em>Per-appointment override</em>: when adding an appointment manually, you can change this value just for that one.</td></tr>
+        <tr><td><strong>Max Outbound Calls Per Time Slot</strong></td><td>Caps how many confirmation calls will be placed at the exact same time. <code>0</code> turns this safety off entirely. Useful when you've imported a big batch and don't want every call to dial simultaneously.</td></tr>
+        <tr><td><strong>Minutes Between Batches</strong></td><td>Once that per-slot limit is hit, the next group of calls is pushed forward by this many minutes. Keeps your AI calling capacity from being overwhelmed.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout tip">
+      <div class="ico">💡</div>
+      <p>The "Max calls per slot" and "Minutes between batches" settings are exactly what kicks in
+      during a <a href="bulk-import.html">Bulk Import</a> — Anashi spaces out the imported batch's
+      confirmation calls automatically based on these numbers.</p>
+    </div>
+
+    <p>Click <strong>Save</strong> after any change — it applies to all new appointments and any future call attempts.</p>
+
+    <h2 id="providers">Providers</h2>
+    <p>The list of doctors or providers staff can assign appointments to. Each clinic maintains its own list.</p>
+
+    <div class="mock-frame">
+      <div class="settings-card" style="margin: 0; border-radius: 0; border: none;">
+        <div class="head"><h4>Providers</h4><span class="tag">2 items</span></div>
+        <div class="body">
+          <div class="list-item">Dr. John Smith <span class="remove">Remove</span></div>
+          <div class="list-item">Dr. Emily Carter <span class="remove">Remove</span></div>
+          <div class="add-row">
+            <span class="input">e.g. Dr. Smith</span>
+            <span class="add">Add</span>
+          </div>
+        </div>
+      </div>
+      <div class="mock-label">Providers card</div>
+    </div>
+
+    <ul>
+      <li><strong>Adding</strong> — type a name in the input at the bottom and click <strong>Add</strong>.</li>
+      <li><strong>Removing</strong> — click <strong>Remove</strong> next to the provider. Existing appointments already assigned to that provider keep their value; only future selections are affected.</li>
+    </ul>
+
+    <h2 id="types">Appointment Types</h2>
+    <p>The list of visit types (Cleaning, Checkup, Filling, etc.) that staff choose from when creating or editing appointments. Works the same way as the Providers list — add, remove, save.</p>
+
+    <div class="mock-frame">
+      <div class="settings-card" style="margin: 0; border-radius: 0; border: none;">
+        <div class="head"><h4>Appointment Types</h4><span class="tag">3 items</span></div>
+        <div class="body">
+          <div class="list-item">Cleaning <span class="remove">Remove</span></div>
+          <div class="list-item">Checkup <span class="remove">Remove</span></div>
+          <div class="list-item">Filling <span class="remove">Remove</span></div>
+          <div class="add-row">
+            <span class="input">e.g. Whitening</span>
+            <span class="add">Add</span>
+          </div>
+        </div>
+      </div>
+      <div class="mock-label">Appointment Types card</div>
+    </div>
+
+    <div class="callout info">
+      <div class="ico">ℹ️</div>
+      <p>If you can see Clinic Settings but a section is missing, your account's permissions
+      probably don't include editing it. Ask your practice manager to enable the right access.</p>
+    </div>
+
+    <div class="doc-pagenav">
+      <a href="incoming-calls.html">
+        <span class="pagenav-label">Back</span>
+        <span class="pagenav-title">← Incoming calls</span>
+      </a>
+      <a class="next" href="reports.html">
+        <span class="pagenav-label">Next</span>
+        <span class="pagenav-title">Reports →</span>
+      </a>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>
