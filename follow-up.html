@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Follow-Up · Anashi Help Center</title>
+<link rel="icon" type="image/png" href="assets/anashi-logo.png">
+<link rel="stylesheet" href="assets/docs.css">
+<style>
+  .mock-toolbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px 14px; background: var(--surface);
+  }
+  .date-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: 999px; background: var(--surface);
+    border: 1px solid var(--line); font-size: 11.5px; color: var(--ink-1);
+  }
+  .date-pill.active { background: var(--accent-tint); border-color: transparent; color: var(--accent-deep); font-weight: 600; }
+  .date-pill .ico { color: var(--ink-3); }
+  .date-pill.active .ico { color: var(--accent-ink); }
+  .date-pill .count { background: rgba(0,0,0,0.05); padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
+  .date-pill.active .count { background: rgba(47,139,143,0.18); }
+
+  .mock-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  .mock-table thead th {
+    text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--ink-3); padding: 9px 12px; border-bottom: 1px solid var(--line); font-weight: 600;
+  }
+  .mock-table td { padding: 12px; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); }
+  .mock-table tr.selected td { background: var(--accent-wash); }
+  .mock-table .av {
+    display: inline-flex; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-tint); color: var(--accent-deep);
+    align-items: center; justify-content: center; font-size: 10px; font-weight: 700; margin-right: 8px; vertical-align: middle;
+  }
+
+  .badge-wants_reschedule { background: var(--info-tint); color: var(--info-ink); }
+  .badge-declined { background: var(--surface-3); color: var(--ink-2); }
+  .badge-needs_human { background: var(--warn-tint); color: var(--warn-ink); }
+
+  .detail-panel {
+    border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px;
+    background: var(--surface); max-width: 320px; margin: 14px 0 24px; font-size: 12.5px;
+  }
+  .dp-head { display: flex; align-items: flex-start; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+  .dp-head .av-lg { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-deep); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+  .dp-head .name { font-weight: 700; color: var(--ink-0); font-size: 14px; }
+  .dp-head .meta { color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+  .dp-section { padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  .dp-section:last-child { border-bottom: none; }
+  .dp-section .sl { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-3); font-weight: 600; margin-bottom: 6px; }
+  .dp-section .row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .dp-section .row .k { color: var(--ink-3); font-size: 11px; }
+  .dp-section .row .v { color: var(--ink-0); font-weight: 600; font-size: 11.5px; }
+  .dp-call-card { background: var(--info-tint); border-radius: 8px; padding: 10px 12px; }
+  .dp-call-card .title { font-size: 12px; font-weight: 700; color: var(--info-ink); margin-bottom: 4px; }
+  .dp-call-card .desc { font-size: 11px; color: var(--info-ink); }
+  .dp-audio { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 10px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .dp-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .dp-actions .btn { flex: 1; text-align: center; padding: 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; }
+  .dp-actions .btn.primary { background: var(--ink-0); color: white; }
+  .dp-actions .btn.ghost { background: var(--surface); border: 1px solid var(--line); color: var(--ink-1); }
+</style>
+</head>
+<body>
+<div class="doc-shell">
+  <nav class="doc-sidebar" id="doc-sidebar-root" data-current="follow-up"></nav>
+
+  <main class="doc-main">
+    <div class="doc-eyebrow">Daily Use</div>
+    <h1>Follow-Up</h1>
+    <p class="doc-dek">
+      Win back patients who missed their appointment. When someone no-shows, Anashi's AI calls
+      them to ask whether they'd like to reschedule — so a missed visit doesn't become a lost patient.
+    </p>
+
+    <div class="callout info">
+      <div class="ico">ℹ️</div>
+      <p><strong>Follow-Up is an optional feature.</strong> If you don't see it in your sidebar,
+      your clinic hasn't enabled it yet. Ask your practice manager, or reach out through the
+      Support Ticket link at the bottom of the sidebar to have it turned on.</p>
+    </div>
+
+    <h2>What Follow-Up is for</h2>
+    <p>
+      Regular <a href="appointments.html">Appointments</a> handle calls <em>before</em> a visit —
+      confirming the patient is coming. <strong>Follow-Up handles the opposite situation</strong>:
+      a patient who already <em>missed</em> an appointment. Instead of that no-show quietly
+      disappearing, Anashi calls them back, asks if they want to rebook, and tells your front desk
+      exactly who wants to return.
+    </p>
+
+    <p>It works almost exactly like the Appointments screen — same table, same right-side detail
+    panel, same AI calls with recordings — but with its own list, its own call outcomes, and its
+    own call timing settings.</p>
+
+    <h2>The four cards at the top</h2>
+    <div class="stat-cards">
+      <div class="stat-card blue">
+        <div class="label">Total Follow-Ups</div>
+        <div class="value">9</div>
+      </div>
+      <div class="stat-card yellow">
+        <div class="label">Pending</div>
+        <div class="value">3</div>
+      </div>
+      <div class="stat-card green">
+        <div class="label">Wants Reschedule</div>
+        <div class="value">4</div>
+      </div>
+      <div class="stat-card red">
+        <div class="label">Action Needed</div>
+        <div class="value">2</div>
+        <div class="sub">No answer / Needs staff</div>
+      </div>
+    </div>
+
+    <table class="ref-table">
+      <tbody>
+        <tr><td style="width:170px;"><strong>Total Follow-Ups</strong></td><td>Every missed-appointment follow-up on the selected date.</td></tr>
+        <tr><td><strong>Pending</strong></td><td>The AI hasn't reached the patient yet — calls are scheduled or in progress.</td></tr>
+        <tr><td><strong>Wants Reschedule</strong></td><td>The patient said yes, they'd like to rebook. These are your win-backs — act on them.</td></tr>
+        <tr><td><strong>Action Needed</strong></td><td>Needs a human. Combines "No answer" and "Needs Staff Follow-Up."</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The Follow-Up list</h2>
+    <p>
+      Like Appointments, the Follow-Up screen has two date selectors — one for the <strong>calls</strong>
+      going out and one for the <strong>missed appointments</strong> themselves — plus status filter
+      pills. Note the date chip here reads <strong>"Missed appts"</strong> rather than "Appointments."
+    </p>
+
+    <div class="mock-frame">
+      <div class="mock-toolbar">
+        <span class="date-pill">📞 Calls <strong>06/26/2026</strong> <span class="count">2</span></span>
+        <span class="date-pill active">📅 Missed appts <strong>06/24/2026</strong> <span class="count">3</span></span>
+        <span class="filter-pill active">All <strong>3</strong></span>
+        <span class="filter-pill">Pending 1</span>
+        <span class="filter-pill">Wants Reschedule 1</span>
+        <span class="filter-pill">Declined 0</span>
+        <span class="filter-pill">No Answer 1</span>
+        <span class="filter-pill">Needs Staff 0</span>
+      </div>
+      <div class="mock-label">Date pills (note "Missed appts") + follow-up status filters</div>
+    </div>
+
+    <div class="mock-frame">
+      <table class="mock-table">
+        <thead><tr><th>ID</th><th>Patient</th><th>Phone</th><th>Missed On</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr class="selected"><td>#208</td><td><span class="av">MB</span>Michael Brown</td><td>+15555550142</td><td><strong>6/24/2026</strong><br><span style="color:var(--ink-3); font-size:11px;">2:00 PM</span></td><td><span class="badge-sample badge-wants_reschedule">Wants Reschedule</span></td></tr>
+          <tr><td>#209</td><td><span class="av">JM</span>Jessica Miller</td><td>+15555550188</td><td><strong>6/24/2026</strong><br><span style="color:var(--ink-3); font-size:11px;">9:30 AM</span></td><td><span class="badge-sample badge-pending">Pending</span></td></tr>
+          <tr><td>#210</td><td><span class="av">SJ</span>Sarah Johnson</td><td>+15555550175</td><td><strong>6/24/2026</strong><br><span style="color:var(--ink-3); font-size:11px;">11:00 AM</span></td><td><span class="badge-sample badge-no_answer">No Answer</span></td></tr>
+        </tbody>
+      </table>
+      <div class="mock-label">Follow-Up list — the selected row is highlighted</div>
+    </div>
+
+    <h3>Follow-Up status meanings</h3>
+    <p>Follow-Up uses its own outcome vocabulary, different from the Appointments statuses — because the question the AI is asking is different ("do you want to rebook?" not "are you coming?").</p>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:190px;">Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge-sample badge-pending">Pending</span></td><td>The AI hasn't completed its calls yet.</td></tr>
+        <tr><td><span class="badge-sample badge-wants_reschedule">Wants Reschedule</span></td><td>The patient wants to book a new appointment. Your front desk should reach out and offer times.</td></tr>
+        <tr><td><span class="badge-sample badge-declined">Declined</span></td><td>The patient doesn't want to reschedule, or asked not to be contacted again. No further action.</td></tr>
+        <tr><td><span class="badge-sample badge-no_answer">No Answer</span></td><td>Both follow-up calls went unanswered or reached voicemail.</td></tr>
+        <tr><td><span class="badge-sample badge-needs_human">Needs Staff Follow-Up</span></td><td>The patient answered, but a human needs to handle it — a question, a billing issue, or an unclear outcome the AI couldn't resolve.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The detail panel</h2>
+    <p>Click any row to open the detail panel on the right — same as Appointments. It shows which appointment the patient missed, the AI's call outcome, a summary, and the recording.</p>
+
+    <div class="detail-panel">
+      <div class="dp-head">
+        <div class="av-lg">MB</div>
+        <div style="flex:1;">
+          <div class="name">Michael Brown</div>
+          <div class="meta">+15555550142 · English · #208</div>
+          <div style="margin-top:6px;"><span class="badge-sample badge-wants_reschedule">Wants Reschedule</span></div>
+        </div>
+      </div>
+      <div class="dp-section">
+        <div class="sl">Missed appointment</div>
+        <div class="row"><span class="k">Missed on</span><span class="v">6/24/2026, 2:00 PM</span></div>
+        <div class="row"><span class="k">Preferred call time</span><span class="v">10:00 AM</span></div>
+        <div class="row"><span class="k">AI Control</span><span class="v" style="color:var(--accent-deep);">Enabled</span></div>
+      </div>
+      <div class="dp-section">
+        <div class="sl">Automation</div>
+        <div class="dp-call-card">
+          <div class="title">✓ Call #1 · Done</div>
+          <div class="desc">Patient would like to reschedule — asked for a morning slot next week.</div>
+        </div>
+      </div>
+      <div class="dp-section">
+        <div class="sl">Recording</div>
+        <div class="dp-audio">▶ 0:00 / 1:24 ─────────</div>
+        <div style="font-size:10.5px; margin-top:6px;"><a href="#">Open in new tab</a></div>
+      </div>
+      <div class="dp-actions">
+        <span class="btn primary">📞 Call back</span>
+        <span class="btn ghost">✎ Edit</span>
+      </div>
+    </div>
+
+    <h2>Adding follow-ups</h2>
+    <p>There are two ways to get missed appointments into the Follow-Up list:</p>
+
+    <h3>Add follow-up (one at a time)</h3>
+    <p>
+      Click <strong>Add follow-up</strong> (top right). The form is the same as a new appointment,
+      except the date you enter is the appointment the patient <em>missed</em> — so it's a date in
+      the past. Anashi then schedules the AI's win-back call.
+    </p>
+
+    <h3>Import follow-ups (in bulk)</h3>
+    <p>
+      Click <strong>Import follow-ups</strong> to bring in a batch of no-shows from a spreadsheet —
+      the same four-step flow as regular <a href="bulk-import.html">bulk import</a>, just pointed at
+      the Follow-Up list. One difference: because these are <em>missed</em> appointments, the import
+      checks that each appointment date is in the past. If a date is in the future, you'll see a
+      warning asking whether it's really a missed appointment.
+    </p>
+
+    <div class="callout warn">
+      <div class="ico">⚠️</div>
+      <p><strong>Missed-appointment date is in the future?</strong> That warning during import means
+      you may have picked the wrong date — a follow-up is for a visit the patient already missed, so
+      the date should be in the past. Double-check before importing.</p>
+    </div>
+
+    <h2>Follow-Up call settings</h2>
+    <p>
+      Follow-Up has its own call timing, separate from your regular appointment reminders — because
+      you may want to chase no-shows on a different schedule than you confirm upcoming visits. You'll
+      find these under <a href="clinic-settings.html">Clinic Settings</a> in a section called
+      <strong>Call Reminder Settings (Follow-Up)</strong>:
+    </p>
+
+    <table class="ref-table">
+      <thead><tr><th style="width:230px;">Setting</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Default call time</strong></td><td>When the first follow-up call goes out, if a follow-up doesn't have its own preferred time.</td></tr>
+        <tr><td><strong>Retry delay (minutes)</strong></td><td>How long to wait before the second follow-up call if the first goes unanswered.</td></tr>
+        <tr><td><strong>Max calls per time slot / minutes between batches</strong></td><td>Spacing controls for follow-up calls, exactly like the regular reminder settings — keeps a big batch of win-back calls from all dialing at once.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info">
+      <div class="ico">ℹ️</div>
+      <p>Follow-Up also uses a <strong>separate AI agent</strong> behind the scenes, tuned for the
+      "you missed your appointment — would you like to reschedule?" conversation. Your practice
+      manager configures this once when the feature is enabled; you don't need to touch it day to day.</p>
+    </div>
+
+    <div class="callout tip">
+      <div class="ico">💡</div>
+      <p><strong>Daily habit that recovers revenue:</strong> check the <em>Wants Reschedule</em>
+      filter each morning. Those are patients who already told the AI they want to come back — a
+      quick call to offer them times is the single highest-value thing Follow-Up surfaces.</p>
+    </div>
+
+    <div class="doc-pagenav">
+      <a href="appointments.html">
+        <span class="pagenav-label">Back</span>
+        <span class="pagenav-title">← Appointments</span>
+      </a>
+      <a class="next" href="bulk-import.html">
+        <span class="pagenav-label">Next · Tutorial</span>
+        <span class="pagenav-title">Bulk import →</span>
+      </a>
+    </div>
+  </main>
+</div>
+<script src="assets/nav.js"></script>
+</body>
+</html>
