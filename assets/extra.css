@@ -1,0 +1,53 @@
+/* Anashi Help Center: additions for the pages built from the help articles
+   (dental-ai/help/articles, step B3b). The look is docs.css. */
+
+.doc-search { margin: 0 2px 8px; }
+.doc-search input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font: inherit;
+  font-size: 13px;
+  background: var(--surface-2);
+  color: var(--ink-1);
+}
+.doc-search input:focus { outline: 2px solid var(--accent-tint); border-color: var(--accent); background: var(--surface); }
+.doc-nav-empty { display: none; font-size: 12.5px; color: var(--ink-3); padding: 8px 10px; }
+.doc-sidebar.no-results .doc-nav-empty { display: block; }
+
+.doc-needs {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--info-ink);
+  background: var(--info-tint);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: -24px 0 32px;
+}
+
+.topic-section { margin-top: 36px; }
+.topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 16px 0 8px; }
+.topic-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px 20px 20px;
+  background: var(--surface);
+  transition: border-color .15s;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.topic-card:hover { border-color: var(--accent); text-decoration: none; }
+.topic-card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink-0); font-weight: 700; }
+.topic-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+
+@media (max-width: 920px) {
+  /* The list of topics is on the Welcome page; the sidebar keeps the brand
+     and the search, and shows the list while searching. */
+  .doc-nav-scroll, .doc-sidebar-footer { display: none; }
+  .doc-sidebar.searching .doc-nav-scroll { display: block; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .doc-main h1 { font-size: 30px; }
+}
